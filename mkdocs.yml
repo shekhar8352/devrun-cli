@@ -1,0 +1,14 @@
+site_name: devrun
+site_description: App-aware, async-correct REPL for your web app.
+strict: true
+theme:
+  name: material
+exclude_docs: |
+  superpowers/
+nav:
+  - Home: index.md
+  - Roadmap: ROADMAP.md
+  - Design v1: design/devshell-v1-design.md
+  - ADRs:
+      - Template: adr/0000-template.md
+      - "0001 Project name": adr/0001-project-name.md

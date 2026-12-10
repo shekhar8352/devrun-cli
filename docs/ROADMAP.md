@@ -97,13 +97,13 @@ Once Phase 2 is done, Phases 3 and 4 touch disjoint packages (`cli/` vs `runtime
 - [x] **0.1 Decide the name (D1).** Decided: **`devrun`** (ADR-0001). The original placeholder `devshell` is taken on PyPI and npm.
 - [ ] **0.2 Reserve the name** on PyPI. *(Deferred until we decide to publish. npm `devrun` is taken, so the Node runtime will use `devrun-runtime` or `@devrun/runtime`, both free on 2026-12-10.)*
 - [ ] **0.3 Governance setup:** GitHub org and second admins. *(Deferred: solo, unpublished project for now. Revisit before any public release.)*
-- [ ] **0.4 Initialise the repo:** `git init`, uv workspace, `packages/devrun` and `packages/devrun-fastapi` (src layout, `requires-python = ">=3.10"`), ruff, pyright or mypy, pytest, pre-commit, `.editorconfig`.
-- [ ] **0.5 Repo hygiene:** Apache-2.0 `LICENSE`, `CONTRIBUTING.md` (Conventional Commits, AI-PR policy), Contributor Covenant, `SECURITY.md`, issue forms (bug / adapter request / new-adapter announcement), `CODEOWNERS` per package.
-- [ ] **0.6 Local services:** a `docker-compose.yml` with Postgres 16 and Redis 7. Add a `DEVRUN_ACC=1` pytest marker and conftest gate.
-- [ ] **0.7 nox:** sessions `lint`, `typecheck`, `tests` (py3.10–3.14), `tests_fastapi_min` and `tests_fastapi_latest`, `acc` (integration).
-- [ ] **0.8 CI:** a GitHub Actions `ci.yml`. Linux matrix with `services:` postgres and redis. A lighter macOS and Windows job without pty tests.
+- [x] **0.4 Initialise the repo:** `git init`, uv workspace, `packages/devrun` and `packages/devrun-fastapi` (src layout, `requires-python = ">=3.10"`), ruff, pyright or mypy, pytest, pre-commit, `.editorconfig`.
+- [x] **0.5 Repo hygiene:** Apache-2.0 `LICENSE`, `CONTRIBUTING.md` (Conventional Commits, AI-PR policy), Contributor Covenant, `SECURITY.md`, issue forms (bug / adapter request / new-adapter announcement), `CODEOWNERS` per package.
+- [x] **0.6 Local services:** a `docker-compose.yml` with Postgres 16 and Redis 7. Add a `DEVRUN_ACC=1` pytest marker and conftest gate.
+- [x] **0.7 nox:** sessions `lint`, `typecheck`, `tests` (py3.10–3.14), `tests_fastapi_min` and `tests_fastapi_latest`, `acc` (integration).
+- [x] **0.8 CI:** a GitHub Actions `ci.yml`. Linux matrix with `services:` postgres and redis. A lighter macOS and Windows job without pty tests.
 - [ ] **0.9 Release:** release-please and Trusted Publishing to TestPyPI. *(Deferred until we decide to publish; plan Task 6.)*
-- [ ] **0.10 Docs skeleton:** MkDocs Material with `docs/adr/0000-template.md`, plus a docs build step in CI.
+- [x] **0.10 Docs skeleton:** MkDocs Material with `docs/adr/0000-template.md`, plus a docs build step in CI. *(Note: Material for MkDocs reaches end of life on 2027-05-05; its successor Zensical reads `mkdocs.yml`. Re-evaluate before Phase 7.)*
 
 **Deliverables (rescoped 2026-12-10 for a solo, unpublished project):** a git repo with a uv workspace, hygiene files, local Postgres/Redis, nox sessions that all pass locally, a CI workflow ready for whenever a remote exists, and a docs build.
 **Exit:** `uvx nox` runs every session green locally (lint, typecheck, tests on 3.10–3.14, acc with services up, docs). The TestPyPI publish exit moves to whenever we decide to publish.
