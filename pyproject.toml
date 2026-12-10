@@ -39,7 +39,7 @@ select = ["E", "F", "I", "UP", "B", "ASYNC"]
 
 [tool.pyright]
 pythonVersion = "3.10"
-include = ["packages", "tests"]
+include = ["packages", "tests", "conftest.py", "noxfile.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "packages"]
