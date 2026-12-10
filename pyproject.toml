@@ -23,6 +23,8 @@ dev = [
     "nox",
     "pre-commit",
     "pyyaml",
+    "asyncpg",
+    "redis>=5",
     "tomli; python_version < '3.11'",
 ]
 
@@ -42,3 +44,7 @@ include = ["packages", "tests"]
 testpaths = ["tests", "packages"]
 timeout = 30
 addopts = "-ra"
+markers = [
+    "acc: acceptance test: needs Postgres/Redis and DEVRUN_ACC=1",
+    "pty: spawns a pseudo-terminal; POSIX only",
+]
