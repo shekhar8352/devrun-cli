@@ -1,0 +1,18 @@
+[project]
+name = "devrun-fastapi"
+version = "0.0.0"
+description = "FastAPI adapter for devrun."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["devrun"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/devrun_fastapi"]
+
+[tool.uv.sources]
+devrun = { workspace = true }

@@ -1,0 +1,43 @@
+[project]
+name = "devrun-workspace"
+version = "0"
+requires-python = ">=3.10"
+dependencies = ["devrun", "devrun-fastapi"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+devrun = { workspace = true }
+devrun-fastapi = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-timeout>=2.3",
+    "ruff",
+    "pyright",
+    "nox",
+    "pre-commit",
+    "tomli; python_version < '3.11'",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["spikes", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.pyright]
+pythonVersion = "3.10"
+include = ["packages", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "packages"]
+timeout = 30
+addopts = "-ra"

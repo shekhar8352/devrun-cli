@@ -1,1 +1,9 @@
 .superpowers/
+.venv/
+dist/
+.nox/
+__pycache__/
+site/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
