@@ -27,6 +27,7 @@ dev = [
     "redis>=5",
     "tomli; python_version < '3.11'",
 ]
+docs = ["mkdocs-material"]
 
 [tool.ruff]
 target-version = "py310"
