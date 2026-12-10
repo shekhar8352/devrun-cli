@@ -1,0 +1,17 @@
+name: Adapter request
+description: Ask for devrun to support another framework.
+labels: [adapter-request]
+body:
+  - type: input
+    id: framework
+    attributes:
+      label: Framework
+      placeholder: Litestar, Flask, Express, Gin, …
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you use the shell for?
+    validations:
+      required: true

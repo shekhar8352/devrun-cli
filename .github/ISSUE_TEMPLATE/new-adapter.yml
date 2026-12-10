@@ -1,0 +1,23 @@
+name: New adapter announcement
+description: You've published a devrun adapter and want it listed.
+labels: [adapter]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package name
+      placeholder: devrun-litestar
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+    validations:
+      required: true
+  - type: checkboxes
+    id: conformance
+    attributes:
+      label: Conformance
+      options:
+        - label: The adapter passes the `devrun.testing` conformance kit in CI

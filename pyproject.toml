@@ -22,6 +22,7 @@ dev = [
     "pyright",
     "nox",
     "pre-commit",
+    "pyyaml",
     "tomli; python_version < '3.11'",
 ]
 

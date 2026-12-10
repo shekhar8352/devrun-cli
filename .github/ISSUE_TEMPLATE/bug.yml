@@ -1,0 +1,27 @@
+name: Bug report
+description: Something in devrun doesn't work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the full output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `devrun doctor`
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Python, framework and OS versions
+      placeholder: Python 3.12, FastAPI 0.166, macOS 15
